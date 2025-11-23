@@ -1,0 +1,123 @@
+<%@ Master Language="VB" AutoEventWireup="false" CodeFile="Site.Master.vb" Inherits="Site" %>
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %> - Sistema de Facturación</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet" />
+    <style>
+        .sidebar {
+            min-height: 100vh;
+            background-color: #343a40;
+        }
+        .sidebar a {
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 15px;
+            display: block;
+        }
+        .sidebar a:hover {
+            background-color: #495057;
+        }
+        .sidebar .submenu a {
+            padding-left: 30px;
+            font-size: 0.9em;
+        }
+        .content-wrapper {
+            padding: 20px;
+        }
+        .navbar-brand {
+            font-weight: bold;
+        }
+    </style>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <asp:ScriptManager ID="ScriptManager1" runat="server"></asp:ScriptManager>
+
+        <div class="container-fluid">
+            <div class="row">
+                <!-- Sidebar -->
+                <nav class="col-md-2 d-none d-md-block sidebar">
+                    <div class="pt-3">
+                        <h5 class="text-white text-center mb-4">
+                            <i class="bi bi-receipt"></i> Facturación
+                        </h5>
+
+                        <a href="Default.aspx"><i class="bi bi-house"></i> Inicio</a>
+
+                        <div class="mt-2">
+                            <a data-bs-toggle="collapse" href="#menuCatalogos">
+                                <i class="bi bi-folder"></i> Catálogos <i class="bi bi-chevron-down float-end"></i>
+                            </a>
+                            <div class="collapse submenu" id="menuCatalogos">
+                                <a href="Catalogos/Clientes.aspx"><i class="bi bi-people"></i> Clientes</a>
+                                <a href="Catalogos/Proveedores.aspx"><i class="bi bi-truck"></i> Proveedores</a>
+                                <a href="Catalogos/Articulos.aspx"><i class="bi bi-box"></i> Artículos</a>
+                                <a href="Catalogos/Marcas.aspx"><i class="bi bi-tag"></i> Marcas</a>
+                                <a href="Catalogos/Empresa.aspx"><i class="bi bi-building"></i> Empresa</a>
+                            </div>
+                        </div>
+
+                        <div class="mt-2">
+                            <a data-bs-toggle="collapse" href="#menuVentas">
+                                <i class="bi bi-cart"></i> Ventas <i class="bi bi-chevron-down float-end"></i>
+                            </a>
+                            <div class="collapse submenu" id="menuVentas">
+                                <a href="Ventas/Cotizaciones.aspx"><i class="bi bi-file-text"></i> Cotizaciones</a>
+                                <a href="Ventas/Pedidos.aspx"><i class="bi bi-clipboard-check"></i> Pedidos</a>
+                                <a href="Ventas/Remisiones.aspx"><i class="bi bi-file-earmark"></i> Remisiones</a>
+                                <a href="Ventas/Facturas.aspx"><i class="bi bi-file-earmark-text"></i> Facturas</a>
+                                <a href="Ventas/NuevoDocumento.aspx"><i class="bi bi-plus-circle"></i> Nuevo Documento</a>
+                            </div>
+                        </div>
+
+                        <div class="mt-2">
+                            <a data-bs-toggle="collapse" href="#menuCompras">
+                                <i class="bi bi-bag"></i> Compras <i class="bi bi-chevron-down float-end"></i>
+                            </a>
+                            <div class="collapse submenu" id="menuCompras">
+                                <a href="Compras/OrdenesCompra.aspx"><i class="bi bi-file-text"></i> Órdenes de Compra</a>
+                                <a href="Compras/Entradas.aspx"><i class="bi bi-box-arrow-in-down"></i> Entradas</a>
+                            </div>
+                        </div>
+
+                        <div class="mt-2">
+                            <a href="Cobranza/Cobranza.aspx">
+                                <i class="bi bi-cash-coin"></i> Cobranza
+                            </a>
+                        </div>
+
+                        <div class="mt-2">
+                            <a data-bs-toggle="collapse" href="#menuReportes">
+                                <i class="bi bi-graph-up"></i> Reportes <i class="bi bi-chevron-down float-end"></i>
+                            </a>
+                            <div class="collapse submenu" id="menuReportes">
+                                <a href="Reportes/VentasPeriodo.aspx"><i class="bi bi-calendar"></i> Ventas por Período</a>
+                                <a href="Reportes/EstadoCuenta.aspx"><i class="bi bi-file-spreadsheet"></i> Estado de Cuenta</a>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+
+                <!-- Main Content -->
+                <main class="col-md-10 ms-sm-auto px-md-4">
+                    <div class="content-wrapper">
+                        <asp:ContentPlaceHolder ID="MainContent" runat="server">
+                        </asp:ContentPlaceHolder>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </form>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <asp:ContentPlaceHolder ID="scripts" runat="server">
+    </asp:ContentPlaceHolder>
+</body>
+</html>
